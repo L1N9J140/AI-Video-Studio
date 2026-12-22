@@ -1,0 +1,31 @@
+[
+  {
+    "name": "MiniMax H3",
+    "url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+    "status": "verify availability and license"
+  },
+  {
+    "name": "Wan 2.2",
+    "url": "https://github.com/Wan-Video/Wan2.2"
+  },
+  {
+    "name": "LTX Video",
+    "url": "https://github.com/Lightricks/LTX-Video"
+  },
+  {
+    "name": "CosyVoice",
+    "url": "https://github.com/FunAudioLLM/CosyVoice"
+  },
+  {
+    "name": "ACE-Step",
+    "url": "https://github.com/ace-step/ACE-Step"
+  },
+  {
+    "name": "Real-ESRGAN",
+    "url": "https://github.com/xinntao/Real-ESRGAN"
+  },
+  {
+    "name": "RIFE",
+    "url": "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation"
+  }
+]

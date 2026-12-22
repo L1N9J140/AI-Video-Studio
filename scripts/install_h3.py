@@ -1,6 +1,6 @@
 import hashlib, pathlib, subprocess, sys, json
 from concurrent.futures import ThreadPoolExecutor
-root=pathlib.Path(sys.argv[1])
+from model_paths import locate
 url="https://huggingface.co/"
 repo="Comfy-Org/MiniMax-H3"
 def curl(*args):
@@ -9,7 +9,7 @@ meta=json.loads(curl(url+"api/models/"+repo+"?blobs=true"))
 files={x["rfilename"]:x for x in meta["siblings"]}
 def install(key):
     f=files[key]
-    dst=root/key
+    dst=locate(key)
     dst.parent.mkdir(exist_ok=True,parents=True)
     tmp=dst.with_suffix(".partial")
     if not dst.exists() and (not tmp.exists() or tmp.stat().st_size<f["size"]):
@@ -26,8 +26,8 @@ diffusion_models/minimax_h3_fl2va_pruned_int8_convrot
 vae/minimax_h3_audio_vae_fp32
 vae/minimax_h3_video_vae_int8_convrot
 loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16
-loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16
 diffusion_models/minimax_h3_ref2va_pruned_int8_convrot
 model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot""".split()
 with ThreadPoolExecutor(3) as pool:
     list(pool.map(install,[k+".safetensors" for k in keys]))
+

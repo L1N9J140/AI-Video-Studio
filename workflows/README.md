@@ -1,6 +1,6 @@
 # 工作流与资源
 
-API JSON 用 scripts/run.py 提交，默认 8199。check 为无模型编码测试。其余四个由本机 [官方模板](https://github.com/Comfy-Org/workflow_templates) video_minimax_h3_t2v、i2v、r2v 的节点和连接简化而来，固定 Turbo、时长和分辨率，尚未完成推理。首尾帧使用同一 MiniMaxH3ImageToVideo 的 first_frame 和 last_frame。图片由 fixtures.py 创建并上传到本地，也可将 LoadImage 的 image 改成自己上传的文件名。
+API JSON 用 scripts/run.py 提交，默认 8188。check 为无模型编码测试。其余四个由本机 [官方模板](https://github.com/Comfy-Org/workflow_templates) video_minimax_h3_t2v、i2v、r2v 的节点和连接简化而来，固定时长和分辨率，前三项 Turbo，参考图普通模式，四项均已完成短片推理。首尾帧使用同一 MiniMaxH3ImageToVideo 的 first_frame 和 last_frame。图片由 fixtures.py 创建并上传到本地，也可将 LoadImage 的 image 改成自己上传的文件名。
 
 | 文件前缀 | 输入 | 主模型 |
 |---|---|---|
@@ -17,3 +17,4 @@ API JSON 用 scripts/run.py 提交，默认 8199。check 为无模型编码测�
 - [LTX-2](https://github.com/Lightricks/LTX-2) 支持音视频联合生成，备选 video_ltx2_3_t2v。两套模板的后端节点均在本机注册，权重和峰值显存未测。
 - [Comfy Skills](https://github.com/Comfy-Org/comfy-skills) 供 SDK 与工作流开发参考，云端部分未启用。[VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) 可扩展视频读写，当前使用原生节点。
 - [CosyVoice](https://github.com/FunAudioLLM/CosyVoice)、[RIFE 节点](https://github.com/Fannovel16/ComfyUI-Frame-Interpolation)、[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) 待独立环境及权重测试。现有脚本使用系统语音、FFmpeg 合成音、运动补偿插帧与 Lanczos 放大锐化。
+

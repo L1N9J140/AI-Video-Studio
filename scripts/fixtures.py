@@ -9,6 +9,7 @@ for label,x in [('first',146),('last',430)]:
     path=pathlib.Path('studio-'+label+'.png')
     with path.open('xb') as f:img.save(f,format='PNG')
     try:
-        response=json.loads(subprocess.check_output(['curl.exe','-fsS','-F','image=@'+str(path),'http://127.0.0.1:8199/upload/image']))
+        response=json.loads(subprocess.check_output(['curl.exe','-fsS','-F','image=@'+str(path),'http://127.0.0.1:8188/upload/image']))
         if response['name']!=path.name:sys.exit('Existing input, check '+str(response))
     finally:path.unlink()
+

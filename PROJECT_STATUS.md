@@ -1,7 +1,18 @@
-# 2026-12-22 本机部署
+# 2026-12-22 桌面实例实测
 
-- Windows 11 build 26300，Core Ultra 7 270K Plus，RAM 31.5 GiB，RTX 5070 Ti 16303 MiB，驱动 621.40。起始显存已占约 12 GiB。C/D 可用约 569/412 GB。
-- 复用 D:/ComfyUI，ComfyUI 0.47.0，模板 0.11.123，Python 3.13.12，Torch 2.12.1+cu130，CUDA 可用。Git 2.56.0。独立实例 8199 注册 H3 节点，资产数据库被另一实例占用，未启用资产索引。
-- 已有 REF2VA INT8 和 Union 补丁，文件大小与官方一致。获批补齐约 44 GB，含 FL2VA INT8、Qwen3VL NVFP4、双 VAE 和两份 Turbo LoRA。正在下载，SHA-256 以安装日志为准。没有使用付费 API。
-- check.api.json 成功输出 320×192、12 fps、12 帧 H.264。SAPI 配音、8 秒合成和弦及混音可解码。FFmpeg 运动补偿 24 fps、放大至 640×384，各解码 21 帧，末端有帧损失。纯色输入无法评估运动质量。使用 PowerShell 7，旧版 Windows PowerShell 拦截脚本。
-- H3 四项首次请求均因缺失模型未通过 /prompt 校验。预设 576×320、22 帧、24 fps、seed 42、res_multistep/simple，FL2VA 8 步、REF2VA 4 步。待完成权重校验和 GPU 推理。未验证 16 GB 显存能否跑通。
+已纠正首次盘点遗漏。8188 桌面实例的 instance-model-paths YAML 同时指向 D 盘 Shared/models 和 C 盘 ComfyUI-Shared/models。两处合计已有所需模型。已停止重复下载、删除本次三个未完成文件和经哈希比对相同的音频 VAE 副本，关闭临时 8199 实例。
+
+Windows 11，Core Ultra 7 270K Plus，31.5 GiB RAM，RTX 5070 Ti 16303 MiB，驱动 621.40。ComfyUI 0.47.0，模板 0.11.123，Python 3.13.12，Torch 2.12.1+cu130。推理时整卡采样 15394 MiB、93% 利用率、228.8 W，非峰值或进程独占值。
+
+四条 API 工作流均通过。576×320，22 帧，24 fps，seed 42，res_multistep/simple。按 /history 起止事件计时，含缓存影响。每个 MP4 解码出 22 帧和音频。首尾帧蓝球由左向右，其他样片运动较小。未测试长片及高分辨率。
+
+|任务|步数|秒|
+|---|---|---|
+|T2V|8|17.525|
+|I2V|8|13.457|
+|首尾帧|8|14.000|
+|参考图|20，普通模式|21.143|
+
+首次临时实例因仅扫描 D 盘报缺权重。已修正启动及检查脚本。无需补下载参考图加速 LoRA。未调用付费 API。
+
+SAPI 配音、FFmpeg 合成伴奏、混音、运动补偿和 Lanczos 放大已在纯色测试片验证可解码，补帧有末端帧损失。神经网络配音、音乐、补帧和超分未验证。

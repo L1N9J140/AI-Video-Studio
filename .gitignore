@@ -1,0 +1,11 @@
+*.safetensors
+*.gguf
+*.ckpt
+*.pth
+*.pt
+.env
+.env.*
+input/
+output/
+.venv/
+__pycache__/

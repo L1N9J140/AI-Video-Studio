@@ -33,3 +33,4 @@ D:/ComfyUI/standalone-env/python.exe -m pip install --target ../media imageio-ff
 ./scripts/media.ps1 D:/ComfyUI/Shared/output/studio/check_00001_.mp4 -Destination output/demo
 ```
 
+推荐从 [RTX 5070 Ti 实测预设](workflows/5070ti/) 的 balanced.api.json 开始。

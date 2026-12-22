@@ -1,5 +1,7 @@
 # AI Video Studio
 
+[直接拖入 ComfyUI 的可视化工作流及配音安装说明](workflows/visual/)。常用入口为 balanced.json。
+
 通用本地视频平台，当前复用 Windows ComfyUI Desktop 目录布局。详见 [测试记录](PROJECT_STATUS.md) 和 [工作流](workflows/README.md)。
 
 ## Windows / PowerShell 7
@@ -34,3 +36,4 @@ D:/ComfyUI/standalone-env/python.exe -m pip install --target ../media imageio-ff
 ```
 
 推荐从 [RTX 5070 Ti 实测预设](workflows/5070ti/) 的 balanced.api.json 开始。
+

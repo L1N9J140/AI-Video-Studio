@@ -19,3 +19,12 @@ $p='D:/ComfyUI/ComfyUI/.venv/Scripts/python.exe'
 & $p scripts/run.py workflows/5070ti/balanced.api.json
 & $p scripts/bench.py t2v:832:480:124:55
 ~~~
+## 追加高清批测
+
+2026-12-23 使用 [hd10 可视化版](../visual/hd10.json) 经 ComfyUI 前端重新加载导出的 [API 图](hd10.api.json)。1280×736、243 帧、24 fps、10.125 秒，FL2VA Turbo 8 步。种子 61–64 串行完成，均通过逐帧尺寸、帧率、音频时长检查。[逐次记录](hd10.csv) 中平均耗时 723.59 秒，约 12 分 04 秒。显存采样最高 15813 MiB，GPU 核心最高 70.87°C，可用 RAM 最低 0.82 GiB。测试前后分页文件分别占用 1916、2803 MiB，未修改其设置。首次单独尝试按用户要求中断，未计入本批次。
+
+该档仅建议用于已选定的镜头。避免并发。此前 5 秒日常档出片更快。四次通过不能保证所有素材均成功。脚本每秒左右采样，82°C 为本次测试设置的保守停止条件。复测请更换种子以免命中缓存。
+
+~~~powershell
+& $p scripts/bench.py hd10:1280:736:243:71 hd10:1280:736:243:72
+~~~
